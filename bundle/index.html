@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>StackLens</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./anna-tool-ids.js"></script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="mark" src="./icon.svg" alt="" width="32" height="32">
+      <span>StackLens</span>
+    </div>
+    <span class="connection" id="connection">Connecting to Anna</span>
+  </header>
+  <nav class="navigation" aria-label="Inspection views">
+    <div class="tabs" role="tablist" aria-label="Inspection views">
+      <button id="tab-stack" type="button" role="tab" aria-selected="true" aria-controls="panel-stack">Tech Stack</button>
+      <button id="tab-security" type="button" role="tab" aria-selected="false" aria-controls="panel-security" tabindex="-1">Security Headers</button>
+      <button id="tab-seo" type="button" role="tab" aria-selected="false" aria-controls="panel-seo" tabindex="-1">SEO &amp; Metadata</button>
+      <button id="tab-compare" type="button" role="tab" aria-selected="false" aria-controls="panel-compare" tabindex="-1">Compare Sites</button>
+      <button id="tab-history" type="button" role="tab" aria-selected="false" aria-controls="panel-history" tabindex="-1">Saved Receipts</button>
+    </div>
+  </nav>
+  <main>
+    <noscript><p class="error">Enable JavaScript to run StackLens in Anna.</p></noscript>
+    <p class="error" id="connection-error" role="alert" hidden></p>
+
+    <section class="workspace" id="panel-stack" role="tabpanel" aria-labelledby="tab-stack">
+      <div class="page-title">
+        <h1>Detect website technology stack</h1>
+        <p>Identify frameworks, CMS platforms, CDNs, hosting, analytics tags, payments, auth and monitoring signals with zero API keys.</p>
+      </div>
+      <form id="stack-form" class="panel inputs" aria-label="Tech stack detection">
+        <div class="panel-header">
+          <h2>Target website</h2>
+          <button class="quiet" type="button" id="run-sample-audit" disabled>Sample Site Audit</button>
+        </div>
+        <label>Public HTTPS URL
+          <input type="url" name="url" id="stack-url" required maxlength="2048" spellcheck="false" placeholder="https://example.com">
+        </label>
+        <p class="hint">Strict SSRF protection blocks loopback, private, link-local, metadata, and non-HTTP(S) targets. Cookie values are never read or emitted.</p>
+        <div class="actions"><button class="primary" type="submit" disabled>Detect tech stack</button></div>
+        <p class="feedback" role="status" aria-live="polite"></p>
+        <p class="error" role="alert" hidden></p>
+      </form>
+      <div class="panel output" id="result-stack" aria-label="Tech stack evidence"></div>
+    </section>
+
+    <section class="workspace" id="panel-security" role="tabpanel" aria-labelledby="tab-security" hidden>
+      <div class="page-title">
+        <h1>Audit HTTP security headers</h1>
+        <p>Grade HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP, CORP, cookie flags and HTTPS redirects.</p>
+      </div>
+      <form id="security-form" class="panel inputs" aria-label="Security headers audit">
+        <div class="panel-header">
+          <h2>Target website</h2>
+          <button class="quiet" type="button" id="load-security-sample">Load example</button>
+        </div>
+        <label>Public HTTPS URL
+          <input type="url" name="url" id="security-url" required maxlength="2048" spellcheck="false" placeholder="https://example.com">
+        </label>
+        <label class="check"><input type="checkbox" name="check_https_redirect" checked> Probe port 80 for HTTP-to-HTTPS redirect enforcement</label>
+        <div class="actions"><button class="primary" type="submit" disabled>Audit security headers</button></div>
+        <p class="feedback" role="status" aria-live="polite"></p>
+        <p class="error" role="alert" hidden></p>
+      </form>
+      <div class="panel output" id="result-security" aria-label="Security headers evidence"></div>
+    </section>
+
+    <section class="workspace" id="panel-seo" role="tabpanel" aria-labelledby="tab-seo" hidden>
+      <div class="page-title">
+        <h1>Audit SEO &amp; metadata hygiene</h1>
+        <p>Inspect title, description, canonical link, robots directives, OpenGraph, Twitter Cards, JSON-LD structured data, headings and hreflang.</p>
+      </div>
+      <form id="seo-form" class="panel inputs" aria-label="SEO and metadata audit">
+        <div class="panel-header">
+          <h2>Target website</h2>
+          <button class="quiet" type="button" id="load-seo-sample">Load example</button>
+        </div>
+        <label>Public HTTPS URL
+          <input type="url" name="url" id="seo-url" required maxlength="2048" spellcheck="false" placeholder="https://example.com">
+        </label>
+        <label class="check"><input type="checkbox" name="check_robots_txt" checked> Fetch /robots.txt for crawl directives and sitemap declarations</label>
+        <div class="actions"><button class="primary" type="submit" disabled>Audit SEO &amp; metadata</button></div>
+        <p class="feedback" role="status" aria-live="polite"></p>
+        <p class="error" role="alert" hidden></p>
+      </form>
+      <div class="panel output" id="result-seo" aria-label="SEO metadata evidence"></div>
+    </section>
+
+    <section class="workspace" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="page-title">
+        <h1>Compare two websites</h1>
+        <p>Benchmark two public URLs side-by-side across technology stack, HTTP security grade and SEO posture in one SHA-256 receipt.</p>
+      </div>
+      <form id="compare-form" class="panel inputs" aria-label="Website comparison">
+        <div class="panel-header">
+          <h2>Websites to compare</h2>
+          <button class="quiet" type="button" id="load-compare-sample">Load example pair</button>
+        </div>
+        <label>Site A (Public HTTPS URL)
+          <input type="url" name="url_a" id="compare-url-a" required maxlength="2048" spellcheck="false" placeholder="https://github.com">
+        </label>
+        <label>Site B (Public HTTPS URL)
+          <input type="url" name="url_b" id="compare-url-b" required maxlength="2048" spellcheck="false" placeholder="https://vercel.com">
+        </label>
+        <label class="check"><input type="checkbox" name="check_https_redirect" checked> Probe port 80 HTTP-to-HTTPS redirect on both sites</label>
+        <label class="check"><input type="checkbox" name="check_robots_txt" checked> Fetch /robots.txt on both sites</label>
+        <div class="actions"><button class="primary" type="submit" disabled>Compare websites</button></div>
+        <p class="feedback" role="status" aria-live="polite"></p>
+        <p class="error" role="alert" hidden></p>
+      </form>
+      <div class="panel output" id="result-compare" aria-label="Website comparison evidence"></div>
+    </section>
+
+    <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <div class="page-title">
+        <h1>Saved audit receipts</h1>
+        <p>Tamper-evident SHA-256 StackLens receipts stored in your Anna app scope.</p>
+      </div>
+      <div class="history-layout">
+        <div class="panel inputs">
+          <div class="panel-header"><h2>Recent receipts</h2></div>
+          <p id="history-status" class="feedback" role="status" aria-live="polite"></p>
+          <p id="history-error" class="error" role="alert" hidden></p>
+          <ul id="history-list" class="history-list"></ul>
+        </div>
+        <div class="panel output" id="result-history" aria-label="Saved receipt evidence"></div>
+      </div>
+    </section>
+  </main>
+  <footer>Zero API keys · Strict SSRF protection · Deterministic SHA-256 receipts</footer>
+</body>
+</html>

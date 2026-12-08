@@ -1,0 +1,11 @@
+{
+  "name": "tool-dev-stacklens-00000001",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "main": "stacklens.cjs",
+  "bin": { "tool-dev-stacklens-00000001": "stacklens.cjs" },
+  "engines": { "node": ">=22" },
+  "executa": { "tool_id": "tool-dev-stacklens-00000001" }
+}

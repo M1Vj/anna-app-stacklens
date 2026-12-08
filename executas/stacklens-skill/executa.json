@@ -1,0 +1,7 @@
+{
+  "slug": "stacklens-skill",
+  "name": "StackLens Website Intelligence Guide",
+  "version": "1.0.0",
+  "executa_type": "skill",
+  "description": "Guides Anna to inspect any public website's technology stack, HTTP security headers, SEO metadata and competitor differences with deterministic SHA-256 receipts."
+}

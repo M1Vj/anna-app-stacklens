@@ -1,0 +1,12 @@
+{
+  "name": "StackLens",
+  "slug": "stacklens",
+  "version": "1.0.0",
+  "category": "developer-tools",
+  "tagline": "Inspect any public website's tech stack, security headers, SEO metadata and competitor diffs with SHA-256 receipts.",
+  "description": "Enter any public HTTPS URL to identify frameworks, CMS platforms, CDNs, analytics tags and hosting signals with zero API keys. StackLens grades HTTP security headers and cookie flags with concrete remediation snippets, audits SEO metadata, OpenGraph, Twitter Cards, JSON-LD structured data, headings and robots.txt, compares two websites side-by-side, and emits deterministic SHA-256 receipts you can save in Anna or export as JSON and Markdown.",
+  "bundled_executas": {
+    "stacklens-node": { "path": "./executas/stacklens-node" },
+    "stacklens-skill": { "path": "./executas/stacklens-skill" }
+  }
+}

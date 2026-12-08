@@ -1,0 +1,121 @@
+{
+  "name": "stacklens-node",
+  "version": "1.0.0",
+  "display_name": "StackLens Inspector",
+  "author": "M1Vj",
+  "license": "MIT",
+  "description": "Inspect any public website technology stack, HTTP security headers, cookie flags, SEO/metadata hygiene and competitor diffs with deterministic SHA-256 receipts.",
+  "category": "developer-tools",
+  "runtime": {
+    "type": "node",
+    "min_version": "22.0.0"
+  },
+  "tools": [
+    {
+      "name": "detect_tech_stack",
+      "timeout": 65,
+      "description": "Identify frameworks, CMS platforms, CDNs, hosting providers, analytics tags, payments, auth and monitoring libraries from a public HTTP(S) URL with SSRF protection.",
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "description": "Public HTTP(S) URL to inspect (for example https://example.com).",
+          "required": true
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "string",
+          "description": "Optional ISO-8601 UTC timestamp for deterministic receipt hashing.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "audit_security_headers",
+      "timeout": 65,
+      "description": "Grade HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, COOP, CORP, cookie flags and HTTPS redirect posture with concrete remediation fixes.",
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "description": "Public HTTP(S) URL to audit (for example https://example.com).",
+          "required": true
+        },
+        {
+          "name": "check_https_redirect",
+          "type": "boolean",
+          "description": "Probe port 80 for HTTP-to-HTTPS redirect enforcement. Defaults to true.",
+          "required": false
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "string",
+          "description": "Optional ISO-8601 UTC timestamp for deterministic receipt hashing.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "audit_seo_metadata",
+      "timeout": 65,
+      "description": "Audit <title>, meta description, canonical link, robots directives, robots.txt, OpenGraph, Twitter Cards, JSON-LD structured data, headings and hreflang/language tags.",
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "description": "Public HTTP(S) URL to audit (for example https://example.com).",
+          "required": true
+        },
+        {
+          "name": "check_robots_txt",
+          "type": "boolean",
+          "description": "Fetch /robots.txt to check crawl directives and declared sitemaps. Defaults to true.",
+          "required": false
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "string",
+          "description": "Optional ISO-8601 UTC timestamp for deterministic receipt hashing.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "compare_sites",
+      "timeout": 65,
+      "description": "Compare two public HTTP(S) websites side-by-side across technology stack, security header grade and SEO posture in a single deterministic SHA-256 receipt.",
+      "parameters": [
+        {
+          "name": "url_a",
+          "type": "string",
+          "description": "First public HTTP(S) URL (Site A).",
+          "required": true
+        },
+        {
+          "name": "url_b",
+          "type": "string",
+          "description": "Second public HTTP(S) URL (Site B).",
+          "required": true
+        },
+        {
+          "name": "check_https_redirect",
+          "type": "boolean",
+          "description": "Probe port 80 for HTTP-to-HTTPS redirect enforcement on both sites. Defaults to true.",
+          "required": false
+        },
+        {
+          "name": "check_robots_txt",
+          "type": "boolean",
+          "description": "Fetch /robots.txt for both sites. Defaults to true.",
+          "required": false
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "string",
+          "description": "Optional ISO-8601 UTC timestamp for deterministic receipt hashing.",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

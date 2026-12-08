@@ -1,0 +1,22 @@
+{
+  "schema": 4,
+  "required_executas": [
+    { "tool_id": "bundled:stacklens-node" },
+    { "tool_id": "bundled:stacklens-skill" }
+  ],
+  "system_prompt_addendum": "For #stacklens requests, invoke the StackLens Executa before asserting a website's technology stack, HTTP security header posture, SEO metadata hygiene, or side-by-side site differences. Report exact findings, grades, coverage notes and the SHA-256 receipt digest. Open the StackLens main view when the user asks for the website inspection workbench.",
+  "tags": ["tech-stack", "security-headers", "seo", "website-audit", "developer-tools"],
+  "ui": {
+    "bundle": { "format": "static-spa", "entry": "index.html", "external_origins": [] },
+    "views": [
+      {
+        "name": "main",
+        "title": "StackLens",
+        "default": true,
+        "min_size": { "w": 360, "h": 420 },
+        "default_size": { "w": 1120, "h": 760 },
+        "single_instance": true
+      }
+    ]
+  }
+}

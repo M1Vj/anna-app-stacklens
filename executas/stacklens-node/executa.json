@@ -1,0 +1,29 @@
+{
+  "tool_id": "tool-dev-stacklens-00000001",
+  "slug": "stacklens-node",
+  "name": "StackLens Inspector",
+  "version": "1.0.0",
+  "description": "Inspects any public website's technology stack, HTTP security headers, cookie flags, SEO/metadata hygiene and competitor differences with deterministic SHA-256 receipts.",
+  "executa_type": "tool",
+  "type": "node",
+  "enabled": true,
+  "manifest_file": "protocol.json",
+  "runtime": { "requires": { "node": ">=22 <23" }, "fallback": "fail" },
+  "distribution": {
+    "type": "binary",
+    "supports_protocol": true,
+    "capabilities": [
+      "detect_tech_stack",
+      "audit_security_headers",
+      "audit_seo_metadata",
+      "compare_sites"
+    ],
+    "binary_artifacts": {
+      "darwin-arm64": { "path": "release/stacklens-{version}.tar.gz", "entrypoint": "bin/stacklens" },
+      "darwin-x86_64": { "path": "release/stacklens-{version}.tar.gz", "entrypoint": "bin/stacklens" },
+      "linux-aarch64": { "path": "release/stacklens-{version}.tar.gz", "entrypoint": "bin/stacklens" },
+      "linux-x86_64": { "path": "release/stacklens-{version}.tar.gz", "entrypoint": "bin/stacklens" },
+      "windows-x86_64": { "path": "release/stacklens-{version}.tar.gz", "entrypoint": "bin/stacklens.cmd" }
+    }
+  }
+}
