@@ -10,10 +10,25 @@ import { deleteReceipt, historyKey, loadHistory, maxHistoryBytes, saveReceipt } 
 import { markdownReceipt } from '../bundle/receipt.js';
 import { startWorkbench } from '../bundle/workbench.js';
 import { startPlugin } from './stdio.mjs';
-import '../bundle/anna-tool-ids.js';
+import { runInNewContext } from 'node:vm';
+
+// The CLI writes a window binding on publish, while source checkouts use globalThis.
+const browser = {};
+browser.window = browser;
+runInNewContext(await readFile(new URL('../bundle/anna-tool-ids.js', import.meta.url), 'utf8'), browser);
+const ids = browser.__ANNA_TOOL_IDS__;
+const toolId = ids['stacklens-node'];
+if (ids['stacklens-skill']) {
+  assert.match(toolId, /^tool-[\w-]+-stacklens-node-[a-z0-9]+$/);
+  assert.match(ids['stacklens-skill'], /^skill-[\w-]+-stacklens-skill-[a-z0-9]+$/);
+  assert.ok(manifest.required_executas.some(ref => ref.tool_id === 'bundled:stacklens-node'));
+} else {
+  assert.equal(toolId, config.tool_id);
+}
+globalThis.__ANNA_TOOL_IDS__ = ids;
 
 const html = await readFile(new URL('../bundle/index.html', import.meta.url), 'utf8');
-const resolved = { ...manifest, required_executas: [{ tool_id: config.tool_id }] };
+const resolved = { ...manifest, required_executas: [{ tool_id: toolId }] };
 
 function sampleReceipt(tool = 'detect_tech_stack', hashChar = 'a') {
   return {
@@ -96,7 +111,7 @@ test('Given one-click Sample Site Audit, UI invokes real Executa, saves receipt,
   assert.ok(saved && saved.length === 1);
 
   const invoked = harness.calls.lastOf('tools.invoke');
-  assert.equal(invoked.args.tool_id, config.tool_id);
+  assert.equal(invoked.args.tool_id, toolId);
   assert.equal(invoked.args.method, 'detect_tech_stack');
   assert.match(current.find('#result-stack').textContent, /Next\.js/);
   assert.match(current.find('#result-stack').textContent, new RegExp(saved[0].receipt_sha256));

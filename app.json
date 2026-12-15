@@ -1,10 +1,10 @@
 {
   "name": "StackLens",
   "slug": "stacklens",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "category": "developer-tools",
-  "tagline": "Inspect any public website's tech stack, security headers, SEO metadata and competitor diffs with SHA-256 receipts.",
-  "description": "Enter any public HTTPS URL to identify frameworks, CMS platforms, CDNs, analytics tags and hosting signals with zero API keys. StackLens grades HTTP security headers and cookie flags with concrete remediation snippets, audits SEO metadata, OpenGraph, Twitter Cards, JSON-LD structured data, headings and robots.txt, compares two websites side-by-side, and emits deterministic SHA-256 receipts you can save in Anna or export as JSON and Markdown.",
+  "tagline": "Write page titles, preview search results and shared links, and copy SEO and social tags in a free local editor.",
+  "description": "Start with an editable example or a blank page. Draft a title and description, add a canonical URL, and customize your share text and image metadata. Preview both layouts as you type, then copy escaped HTML or save a text file. Previews are illustrative. The editor runs locally without an Anna connection, AI, tracking, payment or Anna Energy use. It never visits entered URLs or downloads images. Drafts are temporary. Separate website audits in the Anna workbench require a connected host and network. Anna Energy rules may apply to those actions.",
   "bundled_executas": {
     "stacklens-node": { "path": "./executas/stacklens-node" },
     "stacklens-skill": { "path": "./executas/stacklens-skill" }

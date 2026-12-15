@@ -4,18 +4,129 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>StackLens</title>
+  <title>StackLens • Page title &amp; share preview</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
-  <script src="./anna-tool-ids.js"></script>
-  <script type="module" src="./main.js"></script>
+  <link rel="stylesheet" href="./editor.css">
+  <script defer src="./editor.js"></script>
 </head>
 <body>
+  <div id="studio">
+    <header class="mast">
+      <div class="brand"><img class="mark" src="./icon.svg" alt="" width="32" height="32">StackLens</div>
+      <span class="local">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Free local editor
+      </span>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to edit and export tags locally.</noscript>
+      <div class="intro">
+        <h1>Preview your link</h1>
+        <p>Edit your search result and share card together. Copy the finished tags into your page’s <code>&lt;head&gt;</code>.</p>
+        <a class="jump" href="#proofs">See live previews ↓</a>
+      </div>
+      <div class="desk">
+        <section class="draft" id="draft" aria-labelledby="draft-heading" spellcheck="false">
+          <div class="row">
+            <h2 id="draft-heading">Page details</h2>
+            <button id="reset" type="button" class="text-button">Start blank</button>
+          </div>
+          <div class="field">
+            <div class="row"><label for="title">Page title</label><span id="title-count" class="count"></span></div>
+            <input id="title" type="text" maxlength="300" autocomplete="off" aria-describedby="title-count" dir="auto" placeholder="What is this page about?">
+          </div>
+          <div class="field">
+            <div class="row"><label for="description">Meta description</label><span id="description-count" class="count"></span></div>
+            <textarea id="description" rows="3" maxlength="1000" autocomplete="off" aria-describedby="description-count" dir="auto" placeholder="Give readers a reason to visit."></textarea>
+          </div>
+          <div class="field">
+            <label for="page-url">Page URL <span>(canonical)</span></label>
+            <input id="page-url" type="url" maxlength="2048" autocomplete="off" spellcheck="false" aria-describedby="page-error" placeholder="https://example.com/page">
+            <p id="page-error" class="warning" role="status"></p>
+          </div>
+          <div class="field">
+            <label for="image-url">Share image URL <span>(optional)</span></label>
+            <input id="image-url" type="url" maxlength="2048" autocomplete="off" spellcheck="false" aria-describedby="art-note image-error" placeholder="https://example.com/cover.jpg">
+            <p id="image-error" class="warning" role="status"></p>
+          </div>
+          <details class="overrides">
+            <summary>Customize the shared link</summary>
+            <p>Leave these blank to reuse your page title and description.</p>
+            <div class="field">
+              <label for="share-title">Share title</label>
+              <input id="share-title" type="text" maxlength="300" autocomplete="off" dir="auto">
+            </div>
+            <div class="field">
+              <label for="share-description">Share description</label>
+              <textarea id="share-description" rows="3" maxlength="1000" autocomplete="off" dir="auto"></textarea>
+            </div>
+            <div class="field" id="alt-field" hidden>
+              <label for="alt">Image description</label>
+              <input id="alt" type="text" maxlength="500" autocomplete="off" dir="auto" placeholder="Describe the image for screen readers">
+            </div>
+          </details>
+          <p class="note">Counts are guides. Search engines may shorten or rewrite your text.</p>
+        </section>
+
+        <section class="proofs" id="proofs" aria-label="Approximate previews" tabindex="-1">
+          <h2><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search result</h2>
+          <div class="search">
+            <div id="search-url"></div>
+            <h3 id="search-title" dir="auto"></h3>
+            <p id="search-description" dir="auto"></p>
+          </div>
+          <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Shared link</h2>
+          <div class="social">
+            <div class="art" id="art" hidden><img id="local-art" alt="" hidden><span id="art-label">Illustration only</span></div>
+            <div class="caption">
+              <div id="share-host"></div>
+              <h3 id="card-title" dir="auto"></h3>
+              <p id="card-description" dir="auto"></p>
+            </div>
+          </div>
+          <div class="art-controls">
+            <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <button class="text-button" id="choose-photo" type="button">Preview a local image</button>
+            <button class="text-button" id="remove-photo" type="button" hidden>Remove preview</button>
+          </div>
+          <p class="note" id="photo-status" role="status"></p>
+          <p class="note" id="art-note"></p>
+          <a class="jump" href="#title">Back to page title</a>
+        </section>
+      </div>
+      <section class="tags" aria-label="HTML export">
+        <div class="row">
+          <button type="button" id="toggle-code" aria-expanded="false" aria-controls="code" class="text-button"><span aria-hidden="true">&lt;/&gt;</span> <span id="code-label">View HTML</span></button>
+          <div class="row">
+            <button type="button" id="download" class="quiet" disabled>Save .txt</button>
+            <button type="button" id="copy" class="primary" disabled>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>Copy tags
+            </button>
+          </div>
+        </div>
+        <p id="url-note" class="note"></p>
+        <p id="feedback" role="status"></p>
+        <textarea id="code" aria-label="Generated HTML tags" readonly spellcheck="false" rows="9" hidden></textarea>
+      </section>
+      <div class="boundary">
+        <p>The editor never visits your links or uses tracking, AI or Anna Energy. Copy or save before reloading.</p>
+        <details id="anna-options">
+          <summary>Website audits in Anna</summary>
+          <p>Audits use the Anna host and network. Anna’s Energy rules may apply. Drafts stay separate.</p>
+          <button type="button" id="open-audits" class="quiet">Open Anna workbench</button>
+          <p id="host-note" role="status"></p>
+        </details>
+      </div>
+    </main>
+  </div>
+  <div id="audits" hidden>
   <header class="topbar">
     <div class="brand">
       <img class="mark" src="./icon.svg" alt="" width="32" height="32">
       <span>StackLens</span>
     </div>
+    <button class="quiet" type="button" id="back-editor">Back to editor</button>
     <span class="connection" id="connection">Connecting to Anna</span>
   </header>
   <nav class="navigation" aria-label="Inspection views">
@@ -136,5 +247,6 @@
     </section>
   </main>
   <footer>Zero API keys · Strict SSRF protection · Deterministic SHA-256 receipts</footer>
+  </div>
 </body>
 </html>

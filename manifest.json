@@ -4,8 +4,8 @@
     { "tool_id": "bundled:stacklens-node" },
     { "tool_id": "bundled:stacklens-skill" }
   ],
-  "system_prompt_addendum": "For #stacklens requests, invoke the StackLens Executa before asserting a website's technology stack, HTTP security header posture, SEO metadata hygiene, or side-by-side site differences. Report exact findings, grades, coverage notes and the SHA-256 receipt digest. Open the StackLens main view when the user asks for the website inspection workbench.",
-  "tags": ["tech-stack", "security-headers", "seo", "website-audit", "developer-tools"],
+  "system_prompt_addendum": "Open the StackLens main view for the local page title and share preview editor. Drafting and export do not require a tool call. Never send draft fields or preview URLs to an Executa. The separate Anna workbench is available under Website audits in Anna. Only for explicitly requested website audits, invoke the StackLens Executa before stating site findings and report the coverage limits and receipt digest.",
+  "tags": ["seo", "page-title", "open-graph", "share-preview", "developer-tools"],
   "ui": {
     "bundle": { "format": "static-spa", "entry": "index.html", "external_origins": [] },
     "views": [

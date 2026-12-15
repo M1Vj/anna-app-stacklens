@@ -1,6 +1,17 @@
 # StackLens for Anna
 
-StackLens inspects any public website's technology stack, HTTP security headers, cookie flags, SEO/metadata hygiene, and competitor differences directly inside Anna with zero API keys and deterministic SHA-256 receipts. Open the workbench or mention `#stacklens` in chat.
+Open **`bundle/index.html` directly in a browser** to edit page titles and share previews for free. Keep the bundle files together. No server, install, account, Anna connection, AI, payment or Anna Energy is needed for editing and export.
+
+1. Edit the coastal journal example or choose **Start blank**. Replace the example URLs before publishing.
+2. Write the page title and meta description. The 60 and 160 character guides are rough prompts. Real snippets vary by device, search query and platform.
+3. Enter an optional canonical page address and share image address. Use public HTTP or HTTPS URLs without credentials. Invalid entries are marked and omitted. **Customize the shared link** overrides the page text for social cards and lets you describe the image.
+4. Use **View HTML**, **Copy tags** or **Save .txt**. Replace matching tags in your page’s `<head>` to avoid duplicates. If clipboard access or downloads are blocked, select and copy the generated HTML manually.
+
+The editor treats input as text, escapes HTML, and generates title, description, canonical, Open Graph and Twitter Card tags from populated fields. It never loads entered URLs, runs pasted HTML, tracks edits or saves drafts to app storage. The coastal illustration is bundled artwork and stays out of the export. Paths and query parameters in valid URLs **are** exported. Remove private values before sharing. Reloading starts a fresh example.
+
+## Separate Anna workbench
+
+Inside Anna, expand **Website audits in Anna** and choose **Open Anna workbench**. The existing tools require a connected host. Live audits use the network and receipt history uses Anna storage. Anna Energy rules may apply outside the editor. Draft fields do not populate audit forms.
 
 | View | Tool | What it checks |
 | --- | --- | --- |
@@ -12,15 +23,16 @@ StackLens inspects any public website's technology stack, HTTP security headers,
 
 ## Local development
 
-Requires Node.js 22 or newer (and [uv](https://docs.astral.sh/uv/getting-started/installation/) for `anna-app dev`).
+Development and automated tests require Node.js 22 or newer. The Anna harness also requires [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```sh
 npm ci --ignore-scripts
+node --test tests/editor.test.mjs
 npm run build
 npm run dev
 ```
 
-Open the local harness URL printed by Anna and click **Sample Site Audit**.
+Open the local harness URL printed by Anna. It starts in the same editor.
 
 ```sh
 npm run validate      # anna-app validate --strict
@@ -31,7 +43,7 @@ npm run pack:executa  # builds executas/stacklens-node/release/stacklens-1.0.0.t
 
 ## Architecture and security
 
-- **`bundle/`**: Static SPA using the Anna App UI SDK (`tools.invoke`, `storage.get/set/delete`, `onThemeChange`). Zero external CDNs, CSP-compliant, light and dark themes, responsive down to 365 px.
+- **`bundle/`**: Static HTML, CSS and a local editor script. Only the separately opened workbench imports the Anna App UI SDK (`tools.invoke`, `storage.get/set/delete`, `onThemeChange`).
 - **`executas/stacklens-node/`**: Node 22 newline-delimited JSON-RPC 2.0 stdio Executa (`initialize`, `describe`, `health`, `invoke`). Zero runtime npm dependencies.
 - **`executas/stacklens-skill/`**: Declarative skill guiding Anna to invoke StackLens tools before making claims about a site's stack, security posture, or SEO metadata.
 - **SSRF & redaction**: Every URL and redirect hop is validated against private, loopback, link-local, metadata, reserved IPv4/IPv6, non-FQDN, and non-HTTP(S) rules, with DNS-pinned connections on live requests. Embedded credentials, sensitive query parameters, and cookie values are stripped before entering receipts or logs.
